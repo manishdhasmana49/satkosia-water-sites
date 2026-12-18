@@ -1,0 +1,78 @@
+{
+ "aoi_km2": 69074.75200000001,
+ "forest_km2": 32153.2688,
+ "pa_km2_in_aoi": {
+  "Udanti-Sitanadi Tiger Reserve (tiger reserve)": 9.6784,
+  "Simlipal Tiger Reserve (buffer)": 1436.9552,
+  "Sunabeda WLS (wildlife sanctuary)": 625.1696000000001,
+  "Simlipal Tiger Reserve (core)": 918.0576000000001,
+  "Satkosia Tiger Reserve (core)": 552.5808000000001,
+  "Satkosia Tiger Reserve (buffer)": 673.472,
+  "Mahanadi Elephant Reserve (elephant reserve)": 959.3184,
+  "Kotagarh WLS (wildlife sanctuary)": 461.07680000000005,
+  "Karlapat WLS (wildlife sanctuary)": 146.88160000000002
+ },
+ "osm_places": 13825,
+ "settlement_km2": 2307.0832,
+ "settlement_pct_aoi": 3.3399804316344124,
+ "area_beyond_settlement_buffer_pct": {
+  "1km": 25.04854335199061,
+  "2km": 7.876403812495774,
+  "3km": 3.186148247046909,
+  "4km": 1.5427043444180588,
+  "5km": 0.9267339823384383
+ },
+ "forest_beyond_settlement_buffer_pct": {
+  "1km": 45.11658236129323,
+  "2km": 15.674519537497225,
+  "3km": 6.475295600427413,
+  "4km": 3.1984157082032048,
+  "5km": 1.9556680345980872
+ },
+ "road_major_km": 6613.12,
+ "road_minor_km": 9213.96,
+ "mine_km2": 114.44000000000001,
+ "merit_check_1_10km2": {
+  "n": 1626780,
+  "median_ratio": 1.019802212715149,
+  "within_factor2_pct": 80.11070949974797
+ },
+ "rain_aoi": [
+  1243.14111328125,
+  1501.6824951171875,
+  1850.5694580078125
+ ],
+ "perennial_water_km2_aoi": 1026.3872000000001,
+ "slope_deg_pct": [
+  0.5077045559883118,
+  2.011664867401123,
+  17.36447162628174
+ ],
+ "R_mean": 8049.1982421875,
+ "K_mean": 0.01813214085996151,
+ "C_median": 0.27821794152259827,
+ "A_mean_tha": 47.525901794433594,
+ "A_mean_tableC_tha": 8.881004333496094,
+ "A_pct": [
+  15.603411197662354,
+  115.35615234375007,
+  502.3341152954108
+ ],
+ "A_class_pct": {
+  "<5": 21.02678327386539,
+  "5-10": 16.06392101125459,
+  "10-20": 19.940342891133362,
+  "20-40": 16.526677649164778,
+  ">40": 26.44227517458188
+ },
+ "runoff_mm_mean": 84.65629577636719,
+ "runoff_ratio_mean": 0.05639538913965225,
+ "hsi_mean": {
+  "tiger": 0.36275628209114075,
+  "elephant": 0.552010178565979
+ },
+ "hsi_high_km2": {
+  "tiger": 12358.958400000001,
+  "elephant": 32192.2688
+ }
+}

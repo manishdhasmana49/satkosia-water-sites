@@ -1,0 +1,16 @@
+species,criterion,weight
+elephant,Forest type preference,0.25
+elephant,Canopy density preference,0.1
+elephant,Forest connectivity (3 km),0.15
+elephant,Gentle terrain,0.15
+elephant,Elevation,0.05
+elephant,Settlement distance,0.1
+elephant,Major-road distance,0.05
+elephant,Protection status,0.15
+tiger,Forest type preference,0.15
+tiger,Canopy density preference,0.2
+tiger,Forest core area (5 km),0.2
+tiger,Settlement distance,0.15
+tiger,Road distance,0.1
+tiger,Protection status,0.15
+tiger,Rugged-terrain penalty,0.05

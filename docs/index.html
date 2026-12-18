@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satkosia Corridor Water Sites: Tiger and Elephant</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+:root{--ink:#17241d;--muted:#59675f;--line:#d7dfda;--panel:#fff;--soft:#eef3f0;--brand:#14533a;--accent:#c2410c;--bg:#f6f8f7}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Arial,Helvetica,sans-serif}
+#app{display:grid;grid-template-columns:370px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:16px}
+h1{font-size:21px;line-height:1.15;margin:0 0 4px}.sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.seg{display:grid;gap:4px}.seg5{grid-template-columns:repeat(5,1fr)}.seg3{grid-template-columns:repeat(3,1fr)}
+.seg button{padding:8px 0;border:1px solid var(--line);background:#fff;border-radius:6px;font-weight:700}
+.seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#sp button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.stat{background:var(--soft);border-radius:6px;padding:8px}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+select,input[type=range]{width:100%}select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+label.row{display:flex;gap:7px;align-items:center;margin:5px 0}
+.ramp{height:10px;border-radius:3px}.rl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:11.5px}.cl i{display:inline-block;width:11px;height:11px;margin-right:5px;border:1px solid #8a948e;vertical-align:-1px}
+#list{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#list button{display:grid;grid-template-columns:34px 1fr 42px;gap:4px;width:100%;padding:6px 8px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left}
+#list button:hover,#list button:focus{background:var(--soft)}#list small{display:block;color:var(--muted);font-size:11px}
+#map{height:100%;background:#e8ece9}.note{font-size:11.5px;color:var(--muted);margin-top:12px}
+.pop{min-width:250px}.pop h3{margin:0 0 5px;font-size:15px}.pop table{border-collapse:collapse;width:100%;font-size:12px}
+.pop td{padding:2px 0;border-bottom:1px solid #edf0ee}.pop td:last-child{text-align:right;font-weight:600;padding-left:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin-top:6px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;border:1.5px solid #fff;box-shadow:0 0 0 1px #8a948e;vertical-align:-1px}
+.linkbtn{width:100%;padding:8px;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:6px;font-weight:700;margin-top:14px}
+dialog{max-width:900px;width:calc(100% - 32px);border:0;border-radius:10px;padding:0;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,15,.45)}
+.dlg{padding:20px 24px;max-height:85vh;overflow:auto}.dlg h2{color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;margin:18px 0 6px}
+.dlg p,.dlg li{font-size:13px;line-height:1.5}.dlg table{border-collapse:collapse;width:100%;font-size:12px;margin:4px 0}
+.dlg th,.dlg td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.dlg th{background:var(--soft)}.dlg td.n,.dlg th.n{text-align:right}
+.dlg .close{position:sticky;top:0;float:right;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+@media(max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:55% 45%}#map{grid-row:1}aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+  <h1>Satkosia corridor water sites</h1>
+  <div class="sub">Candidate water-conservation sites for tigers and elephants across the 12 districts of the Satkosia Corridor Plan, Odisha</div>
+  <h2>Species</h2><div class="seg seg3" id="sp"></div>
+  <h2>Settlement buffer</h2><div class="seg seg5" id="seg"></div>
+  <div class="stats" id="stats"></div>
+  <h2>Area</h2><select id="area" aria-label="Filter by area"></select>
+  <h2>Map layer</h2><select id="layer" aria-label="Map layer"></select><div style="margin-top:8px" id="legend"></div>
+  <label class="row" style="margin-top:9px"><span style="white-space:nowrap">Opacity</span><input id="op" type="range" min="0" max="100" value="75" aria-label="Layer opacity"></label>
+  <label class="row"><input id="elig" type="checkbox">Show eligible land</label>
+  <label class="row"><input id="sitesOn" type="checkbox" checked>Show candidate sites</label>
+  <label class="row"><input id="paOn" type="checkbox" checked>Show protected areas</label>
+  <div class="key"><span><i style="background:#ffc21a"></i>Pond / tank</span><span><i style="background:#c2410c"></i>Check dam</span><span><i style="background:#6d28d9"></i>Water hole</span><span><i style="background:#f7fbf8"></i>Priority 2 / reserve</span></div>
+  <h2>Basemap</h2><select id="base" aria-label="Basemap"><option value="img">Satellite imagery</option><option value="osm">OpenStreetMap</option><option value="none">None (works offline)</option></select>
+  <h2 id="listTitle">Top sites</h2><div id="list"></div>
+  <button class="linkbtn" id="aboutBtn">Method and results</button>
+  <div class="note">Desk-based candidates. Verify soil, dam feasibility, land status and animal movement in the field before construction. Treat site coordinates as sensitive.</div>
+</aside>
+<div id="map" role="application" aria-label="Interactive corridor map"></div>
+</div>
+<dialog id="about"><div class="dlg" id="aboutBody"></div></dialog>
+<script src="lib/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(x,d=0)=>Number(x).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const SPN={tiger:"Tiger",elephant:"Elephant",both:"Both"},P1=s=>s.priority==="Priority 1";
+const map=L.map("map",{preferCanvas:true,zoomSnap:.25}).fitBounds(D.bounds);L.control.scale({imperial:false}).addTo(map);
+const bases={img:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Imagery: Esri"}),
+osm:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"})};
+let base=bases.img.addTo(map),km=2,sp="tiger",over,elig,markers=L.layerGroup().addTo(map),byRank={},area="";
+const distLayer=L.geoJSON(D.districts,{style:{color:"#fff",weight:1,opacity:.8,fill:false},interactive:false}).addTo(map);
+const paLayer=L.geoJSON(D.pas,{style:{color:"#ff5a36",weight:1.6,dashArray:"4 3",fill:false},onEachFeature:(f,l)=>l.bindTooltip(esc(f.properties.pa_label),{sticky:true})}).addTo(map);
+// layer select with groups
+const groups={};for(const[k,v]of Object.entries(D.layers)){(groups[v.group]??=document.createElement("optgroup")).label=v.group;const o=document.createElement("option");o.value=k;o.textContent=v.label;groups[v.group].append(o)}
+["Results","Habitat","Inputs"].forEach(g=>groups[g]&&$("layer").append(groups[g]));
+// area select
+$("area").innerHTML=`<option value="">Whole corridor (12 districts)</option><optgroup label="Protected areas">${D.areas.filter(a=>a.kind==="pa").map(a=>`<option value="pa|${esc(a.name)}">${esc(a.name)}</option>`).join("")}</optgroup><optgroup label="Districts">${D.areas.filter(a=>a.kind==="district").map(a=>`<option value="district|${esc(a.name)}">${esc(a.name)}</option>`).join("")}</optgroup>`;
+const spb=$("sp");["tiger","elephant","both"].forEach(s=>{const b=document.createElement("button");b.innerHTML=`<i style="background:${D.colors[s]}"></i>${SPN[s]}`;b.dataset.k=s;b.onclick=()=>{sp=s;if(/^suit_/.test($("layer").value)){$("layer").value="suit_"+s;layer()}draw()};spb.append(b)});
+const seg=$("seg");[1,2,3,4,5].forEach(n=>{const b=document.createElement("button");b.textContent=n+" km";b.dataset.k=n;b.onclick=()=>{km=n;draw()};seg.append(b)});
+function rows(){const t=D.sites[sp+km];return t.rows.map(r=>Object.fromEntries(t.cols.map((c,i)=>[c,r[i]])))}
+function layer(){const v=D.layers[$("layer").value];if(over)map.removeLayer(over);over=L.imageOverlay(v.img,D.bounds,{opacity:$("op").value/100}).addTo(map);
+$("legend").innerHTML=v.kind==="ramp"?`<div class="ramp" style="background:linear-gradient(90deg,${v.colors.join(",")})"></div><div class="rl"><span>${esc(v.min)}</span><span>${esc(v.unit)}</span><span>${esc(v.max)}</span></div>`:`<div class="cl">${v.classes.map(c=>`<span><i style="background:${c[1]}"></i>${esc(c[0])}</span>`).join("")}</div>`;
+if(elig)elig.bringToFront()}
+function color(s){return /Check/.test(s.structure)?"#c2410c":/Water hole/.test(s.structure)?"#6d28d9":"#ffc21a"}
+function pop(s){const r=[["Score ("+SPN[sp].toLowerCase()+")",s.score],["Tiger score",s.score_tiger],["Elephant score",s.score_elephant],["District",s.district],["Protected area",s.protected_area||"—"],["Status",s.protection],["Forest type",s.forest_type],["Canopy",s.canopy_pct+"%"],["Tiger habitat (0–1)",s.hsi_tiger],["Elephant habitat (0–1)",s.hsi_elephant],["Slope",s.slope_deg+"°"],["Catchment",s.catchment_ha+" ha"],["Estimated inflow",fmt(s.yield_m3_yr)+" m³/yr"],["Catchment soil loss",s.catch_soil_loss_tha+" t/ha/yr"],["Nearest settlement",s.settlement_km+" km"],["Nearest named village",`${s.nearest_village} (${s.nearest_village_km} km)`],["Perennial water",s.water_km+" km"],["Road",s.road_km+" km"],["Cropland",s.crop_km+" km"]];
+r.splice(1,0,["Priority",s.priority],["Landscape unit",s.unit]);if(s.priority1_stability_pct!==undefined&&s.priority1_stability_pct!=="")r.splice(3,0,["Priority-1 stability",s.priority1_stability_pct+"%"]);
+return `<div class="pop"><h3>${SPN[sp]} site ${s.rank}: ${esc(s.structure)}</h3><table>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table><div style="margin-top:5px;font-size:11px">${s.lat}, ${s.lon}</div></div>`}
+function inArea(s){if(!area)return true;const[k,n]=area.split("|");return k==="pa"?s.protected_area===n:s.district===n}
+function draw(){[...seg.children].forEach(b=>b.classList.toggle("on",+b.dataset.k===km));[...spb.children].forEach(b=>b.classList.toggle("on",b.dataset.k===sp));
+const q=D.scenarios.find(x=>x.buffer_km===km&&x.species===sp),S=rows(),F=S.filter(inArea);
+$("stats").innerHTML=`<div class="stat"><b>${fmt(area?F.length:q.sites)}</b><span>sites${area?" in area":""}</span></div><div class="stat"><b>${fmt(q.eligible_land_km2)}</b><span>km² eligible</span></div><div class="stat"><b>${fmt(F.filter(P1).length)}</b><span>Priority 1</span></div>`;
+if(elig){map.removeLayer(elig);elig=null}if($("elig").checked)elig=L.imageOverlay(D.eligible[sp+km],D.bounds,{opacity:.85}).addTo(map);
+markers.clearLayers();byRank={};if($("sitesOn").checked)F.forEach(s=>{const top=P1(s);const m=L.circleMarker([s.lat,s.lon],{radius:top?7:3.5,color:top?"#fff":D.colors[sp],weight:top?1.5:1,fillColor:top?color(s):"#f7fbf8",fillOpacity:1}).bindPopup(pop(s));byRank[s.rank]=m;markers.addLayer(m)});
+markers.eachLayer(m=>{if(m.options.radius>5)m.bringToFront()});
+$("listTitle").textContent=area?`Sites in ${area.split("|")[1]} (best first)`:"Priority 1 sites (best first)";
+$("list").innerHTML="";(area?F.slice(0,60):F.filter(P1)).forEach(s=>{const b=document.createElement("button");b.innerHTML=`<b>${s.rank}</b><span>${esc(s.protected_area||s.district)}<small>${esc(s.structure)} · ${esc(s.district)}</small></span><span>${Number(s.score).toFixed(1)}</span>`;
+b.onclick=()=>{map.flyTo([s.lat,s.lon],14);if(!$("sitesOn").checked){$("sitesOn").checked=true;draw()}setTimeout(()=>byRank[s.rank]?.openPopup(),800)};$("list").append(b)})}
+$("layer").onchange=layer;$("op").oninput=e=>over&&over.setOpacity(e.target.value/100);$("elig").onchange=draw;$("sitesOn").onchange=draw;
+$("paOn").onchange=e=>e.target.checked?paLayer.addTo(map):map.removeLayer(paLayer);
+$("base").onchange=e=>{map.removeLayer(base);base=bases[e.target.value];if(base)base.addTo(map).bringToBack()};
+$("area").onchange=e=>{area=e.target.value;const a=D.areas.find(x=>`${x.kind}|${x.name}`===area);map.flyToBounds(a?a.bounds:D.bounds,{padding:[20,20]});draw()};
+// ---------- method and results dialog
+function tbl(head,body,num=[]){return `<table><tr>${head.map((h,i)=>`<th class="${num.includes(i)?"n":""}">${esc(h)}</th>`).join("")}</tr>${body.map(r=>`<tr>${r.map((c,i)=>`<td class="${num.includes(i)?"n":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`}
+function about(){const A=D.about,R=A.report,Q=A.qa;let h=`<button class="close" onclick="this.closest('dialog').close()">Close</button><h1 style="font-size:19px">Method and results</h1><p style="font-size:12px;color:var(--muted);margin-top:-6px">Author: <a href="https://github.com/manishdhasmana49">manishdhasmana49</a></p>
+<p>This portal is an implementation of the Tiger andElephant Reserve water-site workflow for the Satkosia Corridor Plan area (${fmt(Q.aoi_km2)} km², 12 districts). It runs it separately for <b>tiger</b> and <b>elephant</b>, and for sites that serve <b>both</b> species.</p>
+<ol><li>All layers are aligned to the 40 m equal-area grid of the corridor forest-type and canopy-density maps.</li>
+<li>Drainage (D8 flow), SCS-CN runoff and RUSLE soil loss are modelled from the Copernicus GLO-30 DEM, 30 years of CHIRPS rainfall and OpenLandMap soil.</li>
+<li>Rule-based habitat suitability is mapped for each species from forest type, canopy density, forest extent, terrain, disturbance and protection status.</li>
+<li>Land is excluded where it fails the limits for settlement distance, slope, soil loss, mines, roads, land cover or existing water. Tiger sites must also lie in forest within large forest blocks; elephant sites must lie inside forest blocks so that water does not draw herds into farmland.</li>
+<li>Remaining drainage lines (5–1,000 ha catchment) are scored with species-specific AHP weights, and the highest-scoring sites at least 2 km apart are selected.</li><li>100 Priority-1 sites are shared among landscape units (each protected area, and each district’s forest outside protected areas) in proportion to their candidate sites, with at least 2 per unit, so that the largest block cannot take every slot. Priority 2 takes the next 100 the same way. Stability is the share of 2,000 random weight sets in which a site stays inside its unit’s Priority-1 quota.</li></ol>
+<p>The base case keeps sites at least 2 km from mapped settlements (built-up area from GHSL, WorldCover and the forest map, plus ${fmt(Q.osm_places)} OpenStreetMap villages and hamlets).</p>`;
+h+=`<h2>Settlement-buffer scenarios</h2>`+tbl(["Species","Buffer","Eligible land km²","Sites","In protected areas","Districts"],D.scenarios.map(s=>[SPN[s.species],s.buffer_km+" km",fmt(s.eligible_land_km2),fmt(s.sites),fmt(s.sites_in_protected_areas),s.districts_with_sites]),[2,3,4,5]);
+h+=`<h2>Base case (2 km): Priority 1 sites</h2>`+tbl(["","Tiger","Elephant","Both"],[
+["Candidate sites",...["tiger","elephant","both"].map(s=>fmt(R[s].base_sites))],
+["Priority-1 score range",...["tiger","elephant","both"].map(s=>R[s].top100_score_range.map(x=>x.toFixed(1)).join("–"))],
+["Priority-1 sites stable in ≥80% of weight draws",...["tiger","elephant","both"].map(s=>R[s].top100_stable_ge80)],
+["Priority-1 sites passing land-cover C soil-loss check",...["tiger","elephant","both"].map(s=>R[s].top100_pass_tableC)],
+["Priority-1 estimated inflow (million m³/yr)",...["tiger","elephant","both"].map(s=>R[s].top100_total_yield_Mm3.toFixed(1))]],[1,2,3]);
+h+=`<h2>Priority 1 sites by landscape unit</h2>`+tbl(["Landscape unit","Tiger","Elephant","Both"],[...new Set(["tiger","elephant","both"].flatMap(s=>Object.keys(R[s].priority1_by_unit)))].sort().map(k=>[k,...["tiger","elephant","both"].map(s=>R[s].priority1_by_unit[k]||0)]),[1,2,3]);
+h+=`<h2>Water access in good habitat (suitability ≥ 0.6) after adding the Priority 1 sites</h2>`+tbl(["Species","Good habitat km²","Within 1 km","Within 2 km","Within 3 km"],["tiger","elephant"].map(s=>{const w=R[s].water_access_good_habitat.top100;return[SPN[s],fmt(R[s].good_habitat_km2),...["1km","2km","3km"].map(k=>`${w[k].habitat_before_pct.toFixed(1)}% → ${w[k].habitat_after_pct.toFixed(1)}%`)]}),[1,2,3,4]);
+h+=`<h2>AHP criterion weights</h2><div class="cols">`+["tiger","elephant"].map(s=>`<div><b>${SPN[s]}</b>`+tbl(["Criterion","Weight"],A.weights.filter(w=>w.species===s).sort((a,b)=>b.final_weight-a.final_weight).map(w=>[w.criterion,(w.final_weight*100).toFixed(1)+"%"]),[1])+`</div>`).join("")+`<div><b>Habitat models</b>`+tbl(["Species","Factor","Weight"],A.hsi_weights.map(w=>[SPN[w.species],w.criterion,(w.weight*100).toFixed(0)+"%"]),[2])+`</div></div>`;
+h+=`<p style="font-size:12px;color:var(--muted)">Consistency ratios: ${["tiger","elephant"].map(s=>SPN[s]+" "+Object.values(R.ahp_consistency_ratio[s]).map(x=>x.toFixed(3)).join(", ")).join("; ")} (all below 0.10 is acceptable). “Both” score = geometric mean of the tiger and elephant scores, on land that passes both species’ rules.</p>`;
+h+=`<h2>Data</h2><ul><li>Copernicus GLO-30 DEM; CHIRPS v2.0 daily rainfall 1996–2025; OpenLandMap soil; JRC Global Surface Water; ESA WorldCover 2021; MERIT Hydro (check only).</li>
+<li>Satkosia corridor forest-type and canopy-density maps (Sentinel-2, 2026); Protected Area-Corridor Plan boundaries.</li>
+<li>GHSL 2020 built-up surface; GRIP4 roads; global mining polygons (Maus et al.); OpenStreetMap place names.</li></ul>`;
+$("aboutBody").innerHTML=h;$("about").showModal()}
+$("aboutBtn").onclick=about;
+$("layer").value="suit_tiger";layer();draw();
+</script>
+</body>
+</html>

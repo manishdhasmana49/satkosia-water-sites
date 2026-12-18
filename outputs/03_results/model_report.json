@@ -1,0 +1,301 @@
+{
+ "ahp_consistency_ratio": {
+  "tiger": {
+   "groups": -1.644774851296528e-16,
+   "Water availability": 0.015196485933296833,
+   "Tiger need and use": 0.0038381119410755443,
+   "Terrain and erosion": 0.007933373029552273,
+   "Human disturbance": 0.0073915235703385165
+  },
+  "elephant": {
+   "groups": 3.289549702593056e-16,
+   "Water availability": 0.015196485933296833,
+   "Elephant need and use": 0.0029604639365777125,
+   "Terrain and erosion": 0.007933373029552273,
+   "Human disturbance": 0.0073915235703385165
+  }
+ },
+ "limits": {
+  "slope": 11.3,
+  "catch_min": 5,
+  "catch_max": 1000,
+  "soil": 40,
+  "mine": 1000,
+  "major": 300,
+  "minor": 100,
+  "water": 60,
+  "tiger_forest5": 0.4,
+  "elephant_forest3": 0.3
+ },
+ "site_spacing_m": 2000,
+ "top_n": 100,
+ "tiger": {
+  "base_sites": 1125,
+  "top100_districts": {
+   "Mayurbhanj": 21,
+   "Anugul": 14,
+   "Kandhamal": 13,
+   "Kalahandi": 11,
+   "Nayagarh": 7,
+   "Kendujhar": 7,
+   "Nuapada": 6,
+   "Baudh": 6,
+   "Cuttack": 4,
+   "Dhenkanal": 4,
+   "Balangir": 4,
+   "Subarnapur": 3
+  },
+  "top100_protected_areas": {
+   "Outside PAs": 59,
+   "Simlipal Tiger Reserve": 19,
+   "Satkosia Tiger Reserve": 8,
+   "Mahanadi Elephant Reserve": 5,
+   "Kotagarh WLS": 3,
+   "Karlapat WLS": 3,
+   "Sunabeda WLS": 3
+  },
+  "top100_structures": {
+   "Percolation tank / earthen pond": 85,
+   "Water hole / saucer pond": 13,
+   "Check dam / stop dam": 2
+  },
+  "top100_score_range": [
+   65.20999908447266,
+   92.02999877929688
+  ],
+  "top100_stability_median": 95.4,
+  "top100_stable_ge80": 67,
+  "priority1_by_unit": {
+   "Simlipal Tiger Reserve": 19,
+   "Outside PAs: Kandhamal": 10,
+   "Outside PAs: Kalahandi": 8,
+   "Satkosia Tiger Reserve": 8,
+   "Outside PAs: Kendujhar": 7,
+   "Outside PAs: Nayagarh": 6,
+   "Mahanadi Elephant Reserve": 5,
+   "Outside PAs: Anugul": 5,
+   "Outside PAs: Baudh": 4,
+   "Outside PAs: Dhenkanal": 4,
+   "Outside PAs: Balangir": 4,
+   "Outside PAs: Subarnapur": 3,
+   "Outside PAs: Cuttack": 3,
+   "Outside PAs: Nuapada": 3,
+   "Karlapat WLS": 3,
+   "Sunabeda WLS": 3,
+   "Kotagarh WLS": 3,
+   "Outside PAs: Mayurbhanj": 2
+  },
+  "top100_pass_tableC": 99,
+  "top100_total_yield_Mm3": 1.2007499933242798,
+  "top100_min_settlement_km": 2.0399999618530273,
+  "all_sites_by_protected_area": {
+   "Outside PAs": 634,
+   "Simlipal Tiger Reserve": 286,
+   "Satkosia Tiger Reserve": 106,
+   "Mahanadi Elephant Reserve": 50,
+   "Kotagarh WLS": 19,
+   "Sunabeda WLS": 16,
+   "Karlapat WLS": 14
+  },
+  "good_habitat_km2": 12358.9584,
+  "water_access_good_habitat": {
+   "top100": {
+    "1km": {
+     "habitat_before_pct": 4.033362552624176,
+     "habitat_after_pct": 6.412747533805114
+    },
+    "2km": {
+     "habitat_before_pct": 13.990732422887675,
+     "habitat_after_pct": 21.543032299550422
+    },
+    "3km": {
+     "habitat_before_pct": 27.304864138065227,
+     "habitat_after_pct": 38.87928937441848
+    }
+   },
+   "all_base_sites": {
+    "1km": {
+     "habitat_before_pct": 4.033362552624176,
+     "habitat_after_pct": 27.591296043200536
+    },
+    "2km": {
+     "habitat_before_pct": 13.990732422887675,
+     "habitat_after_pct": 66.4673100606925
+    },
+    "3km": {
+     "habitat_before_pct": 27.304864138065227,
+     "habitat_after_pct": 83.54916381950116
+    }
+   }
+  }
+ },
+ "elephant": {
+  "base_sites": 1149,
+  "top100_districts": {
+   "Mayurbhanj": 20,
+   "Kandhamal": 13,
+   "Anugul": 13,
+   "Kalahandi": 11,
+   "Kendujhar": 7,
+   "Nayagarh": 7,
+   "Cuttack": 6,
+   "Nuapada": 6,
+   "Baudh": 5,
+   "Dhenkanal": 5,
+   "Balangir": 4,
+   "Subarnapur": 3
+  },
+  "top100_protected_areas": {
+   "Outside PAs": 60,
+   "Simlipal Tiger Reserve": 18,
+   "Satkosia Tiger Reserve": 8,
+   "Mahanadi Elephant Reserve": 5,
+   "Kotagarh WLS": 3,
+   "Karlapat WLS": 3,
+   "Sunabeda WLS": 3
+  },
+  "top100_structures": {
+   "Percolation tank / earthen pond": 85,
+   "Water hole / saucer pond": 9,
+   "Check dam / stop dam": 6
+  },
+  "top100_score_range": [
+   67.52999877929688,
+   89.37000274658203
+  ],
+  "top100_stability_median": 89.65,
+  "top100_stable_ge80": 59,
+  "priority1_by_unit": {
+   "Simlipal Tiger Reserve": 18,
+   "Outside PAs: Kandhamal": 10,
+   "Satkosia Tiger Reserve": 8,
+   "Outside PAs: Kalahandi": 8,
+   "Outside PAs: Kendujhar": 7,
+   "Outside PAs: Anugul": 6,
+   "Outside PAs: Nayagarh": 6,
+   "Mahanadi Elephant Reserve": 5,
+   "Outside PAs: Dhenkanal": 4,
+   "Outside PAs: Baudh": 4,
+   "Outside PAs: Balangir": 4,
+   "Karlapat WLS": 3,
+   "Kotagarh WLS": 3,
+   "Sunabeda WLS": 3,
+   "Outside PAs: Nuapada": 3,
+   "Outside PAs: Cuttack": 3,
+   "Outside PAs: Subarnapur": 3,
+   "Outside PAs: Mayurbhanj": 2
+  },
+  "top100_pass_tableC": 99,
+  "top100_total_yield_Mm3": 1.294350028038025,
+  "top100_min_settlement_km": 2.0,
+  "all_sites_by_protected_area": {
+   "Outside PAs": 670,
+   "Simlipal Tiger Reserve": 276,
+   "Satkosia Tiger Reserve": 100,
+   "Mahanadi Elephant Reserve": 55,
+   "Kotagarh WLS": 20,
+   "Sunabeda WLS": 16,
+   "Karlapat WLS": 12
+  },
+  "good_habitat_km2": 32192.2688,
+  "water_access_good_habitat": {
+   "top100": {
+    "1km": {
+     "habitat_before_pct": 14.00663254899263,
+     "habitat_after_pct": 14.965565893883193
+    },
+    "2km": {
+     "habitat_before_pct": 34.86552398568442,
+     "habitat_after_pct": 38.13496984717026
+    },
+    "3km": {
+     "habitat_before_pct": 51.15594959246861,
+     "habitat_after_pct": 56.50885221236721
+    }
+   },
+   "all_base_sites": {
+    "1km": {
+     "habitat_before_pct": 14.00663254899263,
+     "habitat_after_pct": 24.670797977432397
+    },
+    "2km": {
+     "habitat_before_pct": 34.86552398568442,
+     "habitat_after_pct": 60.300217175124985
+    },
+    "3km": {
+     "habitat_before_pct": 51.15594959246861,
+     "habitat_after_pct": 79.94697658588139
+    }
+   }
+  }
+ },
+ "both": {
+  "base_sites": 1118,
+  "top100_districts": {
+   "Mayurbhanj": 21,
+   "Anugul": 13,
+   "Kandhamal": 13,
+   "Kalahandi": 11,
+   "Kendujhar": 7,
+   "Nayagarh": 7,
+   "Baudh": 6,
+   "Nuapada": 6,
+   "Cuttack": 5,
+   "Dhenkanal": 4,
+   "Balangir": 4,
+   "Subarnapur": 3
+  },
+  "top100_protected_areas": {
+   "Outside PAs": 60,
+   "Simlipal Tiger Reserve": 18,
+   "Satkosia Tiger Reserve": 8,
+   "Mahanadi Elephant Reserve": 5,
+   "Kotagarh WLS": 3,
+   "Karlapat WLS": 3,
+   "Sunabeda WLS": 3
+  },
+  "top100_structures": {
+   "Percolation tank / earthen pond": 86,
+   "Water hole / saucer pond": 10,
+   "Check dam / stop dam": 4
+  },
+  "top100_score_range": [
+   61.75,
+   90.68000030517578
+  ],
+  "top100_stability_median": 98.6,
+  "top100_stable_ge80": 75,
+  "priority1_by_unit": {
+   "Simlipal Tiger Reserve": 18,
+   "Outside PAs: Kandhamal": 10,
+   "Outside PAs: Kalahandi": 8,
+   "Satkosia Tiger Reserve": 8,
+   "Outside PAs: Kendujhar": 7,
+   "Outside PAs: Nayagarh": 6,
+   "Outside PAs: Anugul": 5,
+   "Mahanadi Elephant Reserve": 5,
+   "Outside PAs: Baudh": 4,
+   "Outside PAs: Dhenkanal": 4,
+   "Outside PAs: Balangir": 4,
+   "Outside PAs: Mayurbhanj": 3,
+   "Outside PAs: Nuapada": 3,
+   "Outside PAs: Cuttack": 3,
+   "Karlapat WLS": 3,
+   "Kotagarh WLS": 3,
+   "Sunabeda WLS": 3,
+   "Outside PAs: Subarnapur": 3
+  },
+  "top100_pass_tableC": 99,
+  "top100_total_yield_Mm3": 1.2565799951553345,
+  "top100_min_settlement_km": 2.0199999809265137,
+  "all_sites_by_protected_area": {
+   "Outside PAs": 636,
+   "Simlipal Tiger Reserve": 279,
+   "Satkosia Tiger Reserve": 101,
+   "Mahanadi Elephant Reserve": 53,
+   "Kotagarh WLS": 19,
+   "Sunabeda WLS": 16,
+   "Karlapat WLS": 14
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Publish only the code, README, results tables, maps and website. Large rasters stay local.
+outputs/01_gee/
+outputs/02_layers/
+outputs/02_vectors/
+outputs/03_results/*.tif
+outputs/03_results/*.gpkg
+outputs/*.log
+__pycache__/
+.DS_Store
+# duplicates of sites_*_2km_final.csv
+outputs/03_results/sites_*_2km.csv

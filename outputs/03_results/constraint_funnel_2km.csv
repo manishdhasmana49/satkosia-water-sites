@@ -1,0 +1,34 @@
+species,step,area_km2
+tiger,Study area,69074.752
+tiger,Slope <= 11.3 deg,56414.1328
+tiger,Not on or next to existing water,53305.8736
+tiger,"Natural vegetation (forest, scrub, grassland)",22621.3952
+tiger,Mine >= 1 km,22437.5008
+tiger,"Roads clear (major >= 300 m, minor >= 100 m)",20548.464
+tiger,Catchment soil loss <= 40 t/ha/yr,15084.8336
+tiger,Forest canopy >= 10 %,13423.6944
+tiger,Forest block: >= 40 % forest within 5 km,9721.6144
+elephant,Study area,69074.752
+elephant,Slope <= 11.3 deg,56414.1328
+elephant,Not on or next to existing water,53305.8736
+elephant,"Natural vegetation (forest, scrub, grassland)",22621.3952
+elephant,Mine >= 1 km,22437.5008
+elephant,"Roads clear (major >= 300 m, minor >= 100 m)",20548.464
+elephant,Catchment soil loss <= 40 t/ha/yr,15084.8336
+elephant,Forest block: >= 30 % forest within 3 km,11972.6704
+both,Study area,69074.752
+both,Slope <= 11.3 deg,56414.1328
+both,Not on or next to existing water,53305.8736
+both,"Natural vegetation (forest, scrub, grassland)",22621.3952
+both,Mine >= 1 km,22437.5008
+both,"Roads clear (major >= 300 m, minor >= 100 m)",20548.464
+both,Catchment soil loss <= 40 t/ha/yr,15084.8336
+both,Forest canopy >= 10 %,13423.6944
+both,Forest block: >= 40 % forest within 5 km,9721.6144
+both,Forest block: >= 30 % forest within 3 km,9709.7088
+tiger,Settlement distance >= 2 km,1679.6384
+tiger,On a suitable drainage line,154.288
+elephant,Settlement distance >= 2 km,1735.7232
+elephant,On a suitable drainage line,157.1536
+both,Settlement distance >= 2 km,1679.6336
+both,On a suitable drainage line,154.288
